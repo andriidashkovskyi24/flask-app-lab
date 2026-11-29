@@ -1,3 +1,4 @@
+from sqlalchemy import func
 from app import db
 
 
@@ -23,6 +24,12 @@ class Product(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(120), nullable=False)
     price = db.Column(db.Integer, nullable=False)
+    active = db.Column(db.Boolean, nullable=False, default=True)
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now(),
+    )
 
     category_id = db.Column(
         db.Integer,

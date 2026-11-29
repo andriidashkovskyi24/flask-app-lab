@@ -23,6 +23,7 @@ migrate = Migrate()
 def create_app(config_name="default"):
     app = Flask(__name__)
     app.config.from_object(config[config_name])
+    app.config["SQLALCHEMY_ECHO"] = True
 
     db.init_app(app)
     migrate.init_app(app, db)
@@ -30,7 +31,8 @@ def create_app(config_name="default"):
     from app.posts import post_bp
     app.register_blueprint(post_bp, url_prefix="/post")
 
-    from app.products import models as product_models  # noqa: F401
+    from app.users import models as user_models  # noqa: F401
+    from app.posts import models as post_models  # noqa: F401
 
     @app.route("/")
     def home():
