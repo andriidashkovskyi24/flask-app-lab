@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Реєстрація</title>
+</head>
+<body>
+  <h1>Реєстрація</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" action="{{ url_for('users.register') }}">
+    {{ form.hidden_tag() }}
+
+    <div>
+      {{ form.username.label }}<br>
+      {{ form.username() }}
+      {% for err in form.username.errors %}
+        <div style="color: red;">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <div>
+      {{ form.email.label }}<br>
+      {{ form.email() }}
+      {% for err in form.email.errors %}
+        <div style="color: red;">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <div>
+      {{ form.password.label }}<br>
+      {{ form.password() }}
+      {% for err in form.password.errors %}
+        <div style="color: red;">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <div>
+      {{ form.confirm_password.label }}<br>
+      {{ form.confirm_password() }}
+      {% for err in form.confirm_password.errors %}
+        <div style="color: red;">{{ err }}</div>
+      {% endfor %}
+    </div>
+
+    <br>
+    {{ form.submit() }}
+  </form>
+
+  <p>Вже маєте акаунт? <a href="{{ url_for('users.login') }}">Увійти</a></p>
+</body>
+</html>

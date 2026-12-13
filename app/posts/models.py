@@ -41,6 +41,7 @@ class Post(db.Model):
     tags: Mapped[list["Tag"]] = relationship(
         secondary=post_tags,
         back_populates="posts",
+        
     )
 
     def __repr__(self) -> str:

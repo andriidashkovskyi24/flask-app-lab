@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">Users List ({{ users|length }})</h4>
+        <a href="{{ url_for('users.profile') }}" class="btn btn-sm btn-secondary">Профіль</a>
+    </div>
+    <div class="card-body">
+        {% if users %}
+            <table class="table table-striped table-bordered mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                        <tr>
+                            <td>{{ u.id }}</td>
+                            <td>{{ u.username }}</td>
+                            <td>{{ u.email }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="alert alert-info mb-0">Зареєстрованих користувачів немає.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
